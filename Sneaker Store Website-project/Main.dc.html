@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tread Sneaker Store</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#F3F4F6;color:#101114}
+a{color:#2447F5}a:hover{color:#101114}
+</style>
+</helmet>
+
+<div id="top" style="width:100%;background:#F3F4F6;color:#101114;font-family:'Inter',system-ui,sans-serif">
+
+  <!-- Announcement -->
+  <div style="background:#2447F5;color:#FFFFFF;text-align:center;font-size:14px;font-weight:500;padding:10px 24px;box-sizing:border-box">
+    Free shipping on orders over [YOUR THRESHOLD]
+  </div>
+
+  <!-- Header -->
+  <header style="background:#FFFFFF;border-bottom:1px solid #DDE0E7">
+    <div style="max-width:1200px;margin:0 auto;padding:12px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
+      <a href="#top" style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.02em;color:#101114;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">TREAD</a>
+      <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 8px">
+        <a href="#shop" style="color:#101114;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px">Shop</a>
+        <a href="#shop" style="color:#101114;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px">New arrivals</a>
+        <a href="#help" style="color:#101114;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px">Help</a>
+        <button onClick="{{openCart}}" aria-label="Open cart" style="cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1px solid #101114;background:#FFFFFF;color:#101114;border-radius:999px;padding:0 16px;font-family:inherit;font-weight:600;font-size:15px">
+          Cart
+          <span style="background:#101114;color:#FFFFFF;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px;box-sizing:border-box">{{cartCount}}</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="background:#101114;color:#FFFFFF">
+    <div style="max-width:1200px;margin:0 auto;padding:72px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px">
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#B6BAC6">New season arrivals</div>
+        <h1 style="margin:0;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-0.03em;text-wrap:balance">Built for the first step and the thousandth.</h1>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:#B6BAC6;max-width:480px">Running, court and everyday sneakers in the sizes people actually wear. Pick your size, add to cart, done.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#shop" style="background:#FFFFFF;color:#101114;text-decoration:none;font-weight:600;font-size:16px;min-height:52px;padding:0 28px;border-radius:999px;display:inline-flex;align-items:center">Shop sneakers</a>
+          <a href="#help" style="background:transparent;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid #5B6070;display:inline-flex;align-items:center">Size and returns</a>
+        </div>
+      </div>
+      <div style="flex:1 1 380px;min-width:0">
+        <div style="background:#2447F5;border-radius:28px;padding:48px 24px;overflow:hidden">
+          <svg viewBox="0 0 300 160" role="img" aria-label="Aero Runner sneaker in white and blue" style="width:100%;height:auto;display:block;transform:rotate(-8deg)">
+            <ellipse cx="156" cy="146" rx="124" ry="6" fill="#000000" fill-opacity="0.18"></ellipse>
+            <path d="M22 112 L284 112 Q292 112 290 126 Q287 140 268 140 L46 140 Q22 140 22 124 Z" fill="#FFFFFF" stroke="#101114" stroke-opacity="0.2" stroke-width="1.5"></path>
+            <path d="M30 112 L30 70 Q30 60 42 58 L90 52 Q112 48 128 30 Q138 20 152 24 L170 34 Q190 56 224 66 Q262 74 276 96 Q284 108 280 112 Z" fill="#F3F4F6" stroke="#101114" stroke-opacity="0.2" stroke-width="1.5"></path>
+            <path d="M226 66 Q262 74 276 96 Q284 108 280 112 L236 112 Q240 90 226 66 Z" fill="#101114"></path>
+            <path d="M70 108 Q110 96 150 64 L168 76 Q130 108 84 112 Z" fill="#2447F5"></path>
+            <path d="M128 30 Q138 20 152 24 L170 34 Q160 40 146 40 Q132 40 128 30 Z" fill="#101114" fill-opacity="0.3"></path>
+            <path d="M136 44 L156 54 M150 36 L170 48 M164 30 L184 44" stroke="#101114" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round" fill="none"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise strip -->
+  <section style="background:#FFFFFF;border-bottom:1px solid #DDE0E7">
+    <div style="max-width:1200px;margin:0 auto;padding:24px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px 40px">
+      <div style="flex:1 1 240px;min-width:0"><div style="font-weight:600;font-size:15px">Free shipping</div><div style="font-size:14px;color:#5B6070;margin-top:2px">On orders over [YOUR THRESHOLD]</div></div>
+      <div style="flex:1 1 240px;min-width:0"><div style="font-weight:600;font-size:15px">Easy returns</div><div style="font-size:14px;color:#5B6070;margin-top:2px">[YOUR RETURN WINDOW] days, unworn pairs</div></div>
+      <div style="flex:1 1 240px;min-width:0"><div style="font-weight:600;font-size:15px">Secure checkout</div><div style="font-size:14px;color:#5B6070;margin-top:2px">[YOUR PAYMENT METHODS]</div></div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop" style="padding:64px 0 24px">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px">
+        <h2 style="margin:0;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:40px;letter-spacing:-0.02em">Shop sneakers</h2>
+        <div style="font-size:15px;color:#5B6070">{{resultLabel}}</div>
+      </div>
+
+      <div role="group" aria-label="Filter by category" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+          <div style="display:contents">
+            <sc-if value="{{tab.on}}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{tab.pick}}" aria-pressed="true" style="cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #101114;background:#101114;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:15px">{{tab.label}}</button>
+            </sc-if>
+            <sc-if value="{{tab.off}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{tab.pick}}" aria-pressed="false" style="cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #C3C7D2;background:#FFFFFF;color:#101114;font-family:inherit;font-weight:500;font-size:15px">{{tab.label}}</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+        <sc-for list="{{cards}}" as="p" hint-placeholder-count="4">
+          <article style="background:#FFFFFF;border:1px solid #DDE0E7;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0">
+            <div style="position:relative;background:#E9ECF2;padding:32px 20px 16px">
+              <sc-if value="{{p.isNew}}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;top:12px;left:12px;background:#2447F5;color:#FFFFFF;font-size:12px;font-weight:600;letter-spacing:0.06em;padding:4px 10px;border-radius:999px">NEW</span>
+              </sc-if>
+              <svg viewBox="0 0 300 160" role="img" aria-label="{{p.name}}" style="width:100%;height:auto;display:block">
+                <ellipse cx="156" cy="146" rx="124" ry="6" fill="#000000" fill-opacity="0.12"></ellipse>
+                <path d="M22 112 L284 112 Q292 112 290 126 Q287 140 268 140 L46 140 Q22 140 22 124 Z" fill="{{p.c3}}" stroke="#101114" stroke-opacity="0.2" stroke-width="1.5"></path>
+                <path d="M30 112 L30 70 Q30 60 42 58 L90 52 Q112 48 128 30 Q138 20 152 24 L170 34 Q190 56 224 66 Q262 74 276 96 Q284 108 280 112 Z" fill="{{p.c1}}" stroke="#101114" stroke-opacity="0.2" stroke-width="1.5"></path>
+                <path d="M226 66 Q262 74 276 96 Q284 108 280 112 L236 112 Q240 90 226 66 Z" fill="{{p.c2}}"></path>
+                <path d="M70 108 Q110 96 150 64 L168 76 Q130 108 84 112 Z" fill="{{p.c2}}"></path>
+                <path d="M128 30 Q138 20 152 24 L170 34 Q160 40 146 40 Q132 40 128 30 Z" fill="#101114" fill-opacity="0.3"></path>
+                <path d="M136 44 L156 54 M150 36 L170 48 M164 30 L184 44" stroke="#101114" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round" fill="none"></path>
+              </svg>
+            </div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+                <div style="min-width:0">
+                  <h3 style="margin:0;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">{{p.name}}</h3>
+                  <div style="font-size:14px;color:#5B6070;margin-top:2px">{{p.cat}}</div>
+                </div>
+                <div style="font-weight:600;font-size:18px;font-variant-numeric:tabular-nums">{{p.priceLabel}}</div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:#5B6070;margin-bottom:6px">US size</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{p.sizes}}" as="z" hint-placeholder-count="5">
+                    <div style="display:contents">
+                      <sc-if value="{{z.on}}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{z.pick}}" aria-pressed="true" style="cursor:pointer;width:44px;height:44px;border-radius:10px;border:1px solid #101114;background:#101114;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:15px;padding:0">{{z.label}}</button>
+                      </sc-if>
+                      <sc-if value="{{z.off}}" hint-placeholder-val="{{ true }}">
+                        <button onClick="{{z.pick}}" aria-pressed="false" style="cursor:pointer;width:44px;height:44px;border-radius:10px;border:1px solid #C3C7D2;background:#FFFFFF;color:#101114;font-family:inherit;font-weight:500;font-size:15px;padding:0">{{z.label}}</button>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <button onClick="{{p.add}}" style="cursor:pointer;min-height:48px;border-radius:10px;border:0;background:#2447F5;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:16px">Add to cart</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section style="padding:40px 0 72px">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
+      <div style="background:#FFFFFF;border:1px solid #DDE0E7;border-radius:20px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px">
+        <div style="flex:1 1 320px;min-width:0">
+          <h2 style="margin:0;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:32px;letter-spacing:-0.02em">Hear about new drops first</h2>
+          <p style="margin:8px 0 0;font-size:16px;line-height:1.5;color:#5B6070">One email when a new release lands. Unsubscribe any time.</p>
+        </div>
+        <div style="flex:1 1 360px;min-width:0">
+          <sc-if value="{{notSubscribed}}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <label for="news-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+              <input id="news-email" type="email" placeholder="you@example.com" style="flex:1 1 220px;min-width:0;min-height:52px;box-sizing:border-box;border:1px solid #C3C7D2;border-radius:10px;padding:0 16px;font-family:inherit;font-size:16px;color:#101114;background:#FFFFFF">
+              <button onClick="{{subscribe}}" style="cursor:pointer;min-height:52px;padding:0 24px;border-radius:10px;border:0;background:#101114;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:16px">Subscribe</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{subscribed}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:16px;font-weight:500;color:#101114">Thanks. You are on the list.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="help" style="background:#101114;color:#FFFFFF">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-wrap:wrap;gap:32px 48px">
+        <div style="flex:2 1 280px;min-width:0">
+          <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.02em">TREAD</div>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#B6BAC6;max-width:320px">Sneakers for running, the court and every day in between.</p>
+        </div>
+        <div style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:0">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#B6BAC6;margin-bottom:8px">Shop</div>
+          <a href="#shop" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Running</a>
+          <a href="#shop" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Basketball</a>
+          <a href="#shop" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Lifestyle</a>
+        </div>
+        <div style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:0">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#B6BAC6;margin-bottom:8px">Help</div>
+          <a href="#help" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Size guide</a>
+          <a href="#help" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Shipping</a>
+          <a href="#help" style="color:#FFFFFF;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Returns</a>
+        </div>
+        <div style="flex:1 1 200px;min-width:0">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#B6BAC6;margin-bottom:8px">Contact</div>
+          <div style="font-size:15px;line-height:1.7;color:#FFFFFF">[YOUR SUPPORT EMAIL]<br>[YOUR PHONE NUMBER]</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #2B2D33;padding-top:20px;font-size:14px;color:#B6BAC6">© 2026 Tread Sneaker Co. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;justify-content:flex-end">
+      <button onClick="{{closeCart}}" aria-label="Close cart" style="position:absolute;top:0;right:0;bottom:0;left:0;border:0;padding:0;background:rgba(16,17,20,0.55);cursor:pointer"></button>
+      <aside aria-label="Shopping cart" style="position:relative;width:min(440px,100%);height:100%;background:#FFFFFF;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #DDE0E7">
+          <h2 style="margin:0;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:24px">Your cart</h2>
+          <button onClick="{{closeCart}}" style="cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C3C7D2;background:#FFFFFF;color:#101114;font-family:inherit;font-weight:500;font-size:15px">Close</button>
+        </div>
+
+        <div style="flex:1;overflow:auto;padding:8px 20px">
+          <sc-if value="{{emptyCart}}" hint-placeholder-val="{{ false }}">
+            <div style="padding:48px 0;text-align:center;color:#5B6070;font-size:16px">Your cart is empty. Pick a pair and a size to get started.</div>
+          </sc-if>
+          <sc-for list="{{cartLines}}" as="line" hint-placeholder-count="2">
+            <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #EEF0F4">
+              <div style="width:88px;flex:none;background:#E9ECF2;border-radius:10px;padding:8px;box-sizing:border-box;align-self:flex-start">
+                <svg viewBox="0 0 300 160" role="img" aria-label="{{line.name}}" style="width:100%;height:auto;display:block">
+                  <path d="M22 112 L284 112 Q292 112 290 126 Q287 140 268 140 L46 140 Q22 140 22 124 Z" fill="{{line.c3}}" stroke="#101114" stroke-opacity="0.25" stroke-width="3"></path>
+                  <path d="M30 112 L30 70 Q30 60 42 58 L90 52 Q112 48 128 30 Q138 20 152 24 L170 34 Q190 56 224 66 Q262 74 276 96 Q284 108 280 112 Z" fill="{{line.c1}}" stroke="#101114" stroke-opacity="0.25" stroke-width="3"></path>
+                  <path d="M226 66 Q262 74 276 96 Q284 108 280 112 L236 112 Q240 90 226 66 Z" fill="{{line.c2}}"></path>
+                  <path d="M70 108 Q110 96 150 64 L168 76 Q130 108 84 112 Z" fill="{{line.c2}}"></path>
+                </svg>
+              </div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;gap:12px">
+                  <div style="min-width:0">
+                    <div style="font-weight:600;font-size:16px">{{line.name}}</div>
+                    <div style="font-size:14px;color:#5B6070">{{line.sizeLabel}}</div>
+                  </div>
+                  <div style="font-weight:600;font-size:16px;font-variant-numeric:tabular-nums">{{line.total}}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px">
+                  <button onClick="{{line.dec}}" aria-label="Decrease quantity" style="cursor:pointer;width:44px;height:44px;border-radius:10px;border:1px solid #C3C7D2;background:#FFFFFF;color:#101114;font-family:inherit;font-size:20px;padding:0">−</button>
+                  <div style="min-width:36px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums">{{line.qty}}</div>
+                  <button onClick="{{line.inc}}" aria-label="Increase quantity" style="cursor:pointer;width:44px;height:44px;border-radius:10px;border:1px solid #C3C7D2;background:#FFFFFF;color:#101114;font-family:inherit;font-size:20px;padding:0">+</button>
+                  <button onClick="{{line.remove}}" style="cursor:pointer;min-height:44px;margin-left:auto;border:0;background:transparent;color:#2447F5;font-family:inherit;font-weight:500;font-size:15px;padding:0 8px">Remove</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="padding:16px 20px 20px;border-top:1px solid #DDE0E7;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:600">
+            <span>Subtotal</span>
+            <span style="font-variant-numeric:tabular-nums">{{subtotal}}</span>
+          </div>
+          <div style="font-size:14px;color:#5B6070">Shipping and taxes are calculated at checkout.</div>
+          <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{checkout}}" style="cursor:pointer;min-height:52px;border-radius:10px;border:0;background:#101114;color:#FFFFFF;font-family:inherit;font-weight:600;font-size:16px">Checkout</button>
+          </sc-if>
+          <sc-if value="{{checkoutNote}}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:14px;color:#5B6070">This is a design prototype. Connect your payment provider to enable checkout.</div>
+          </sc-if>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'All', cartOpen: false, cart: [], sizes: {}, subscribed: false, checkoutNote: false };
+  }
+
+  addToCart(p, size) {
+    this.setState((st) => {
+      const cart = st.cart.map((l) => ({ ...l }));
+      const hit = cart.find((l) => l.id === p.id && l.size === size);
+      if (hit) { hit.qty += 1; } else { cart.push({ id: p.id, size: size, qty: 1 }); }
+      return { cart: cart, cartOpen: true, checkoutNote: false };
+    });
+  }
+
+  changeQty(id, size, delta) {
+    this.setState((st) => {
+      const cart = st.cart
+        .map((l) => (l.id === id && l.size === size ? { ...l, qty: l.qty + delta } : l))
+        .filter((l) => l.qty > 0);
+      return { cart: cart };
+    });
+  }
+
+  removeLine(id, size) {
+    this.setState((st) => ({ cart: st.cart.filter((l) => !(l.id === id && l.size === size)) }));
+  }
+
+  renderVals() {
+    const products = [
+      { id: 'aero', name: 'Aero Runner', cat: 'Running', price: 128, isNew: true, c1: '#F3F4F6', c2: '#2447F5', c3: '#FFFFFF' },
+      { id: 'court', name: 'Court Classic Low', cat: 'Lifestyle', price: 95, isNew: false, c1: '#FFFFFF', c2: '#1E7A5A', c3: '#D9DCE3' },
+      { id: 'ridge', name: 'Ridge Trail', cat: 'Trail', price: 149, isNew: false, c1: '#66705A', c2: '#F2A33A', c3: '#2B2D33' },
+      { id: 'pulse', name: 'Pulse Hi', cat: 'Basketball', price: 135, isNew: true, c1: '#16181D', c2: '#FF5A2B', c3: '#FFFFFF' },
+      { id: 'dune', name: 'Dune Slip', cat: 'Lifestyle', price: 85, isNew: false, c1: '#C9B79C', c2: '#101114', c3: '#F3F4F6' },
+      { id: 'nimbus', name: 'Nimbus Tempo', cat: 'Running', price: 142, isNew: false, c1: '#B8C4FF', c2: '#101114', c3: '#FFFFFF' },
+      { id: 'harbor', name: 'Harbor Canvas', cat: 'Lifestyle', price: 72, isNew: false, c1: '#23356B', c2: '#F3F4F6', c3: '#F3F4F6' },
+      { id: 'apex', name: 'Apex Court', cat: 'Basketball', price: 158, isNew: true, c1: '#F3F4F6', c2: '#101114', c3: '#E24A3B' }
+    ];
+    const cats = ['All', 'Running', 'Basketball', 'Trail', 'Lifestyle'];
+    const sizeList = [7, 8, 9, 10, 11];
+    const s = this.state;
+
+    const tabs = cats.map((c) => ({
+      label: c,
+      on: s.filter === c,
+      off: s.filter !== c,
+      pick: () => this.setState({ filter: c })
+    }));
+
+    const visible = products.filter((p) => s.filter === 'All' || p.cat === s.filter);
+    const cards = visible.map((p) => {
+      const sel = s.sizes[p.id] || 9;
+      return {
+        ...p,
+        priceLabel: '$' + p.price,
+        sizes: sizeList.map((z) => ({
+          label: String(z),
+          on: z === sel,
+          off: z !== sel,
+          pick: () => this.setState((st) => ({ sizes: { ...st.sizes, [p.id]: z } }))
+        })),
+        add: () => this.addToCart(p, sel)
+      };
+    });
+
+    const cartLines = s.cart.map((l) => {
+      const p = products.find((x) => x.id === l.id);
+      return {
+        name: p.name,
+        c1: p.c1, c2: p.c2, c3: p.c3,
+        sizeLabel: 'US ' + l.size,
+        qty: l.qty,
+        total: '$' + (p.price * l.qty),
+        inc: () => this.changeQty(l.id, l.size, 1),
+        dec: () => this.changeQty(l.id, l.size, -1),
+        remove: () => this.removeLine(l.id, l.size)
+      };
+    });
+
+    const cartCount = s.cart.reduce((n, l) => n + l.qty, 0);
+    const subtotalNum = s.cart.reduce((n, l) => n + products.find((x) => x.id === l.id).price * l.qty, 0);
+
+    return {
+      tabs: tabs,
+      cards: cards,
+      resultLabel: visible.length + (visible.length === 1 ? ' pair' : ' pairs'),
+      cartLines: cartLines,
+      cartCount: cartCount,
+      hasItems: cartCount > 0,
+      emptyCart: cartCount === 0,
+      subtotal: '$' + subtotalNum.toFixed(2),
+      cartOpen: s.cartOpen,
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      checkout: () => this.setState({ checkoutNote: true }),
+      checkoutNote: s.checkoutNote,
+      subscribed: s.subscribed,
+      notSubscribed: !s.subscribed,
+      subscribe: () => this.setState({ subscribed: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
